@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contextos.dev/schemas/person.schema.json",
+  "title": "Relationship Record",
+  "description": "One person you are accountable to, and what you owe them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "tier", "last_contact"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "tier": { "enum": [1, 2, 3, 4, 5] },
+    "relationship": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "last_contact": { "type": "string", "minLength": 1 },
+    "cadence_days": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+    "birthday": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+    "promises": { "type": "array", "items": { "$ref": "#/$defs/promise" } },
+    "context": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] }
+  },
+  "$defs": {
+    "promise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["what", "made_on", "direction", "status"],
+      "properties": {
+        "what": { "type": "string", "minLength": 1 },
+        "made_on": { "type": "string", "minLength": 1 },
+        "due": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] },
+        "direction": { "enum": ["i_owe_them", "they_owe_me"] },
+        "status": { "enum": ["open", "kept", "released"] },
+        "kept_on": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }] }
+      }
+    }
+  }
+}

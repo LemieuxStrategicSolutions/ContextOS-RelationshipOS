@@ -1,0 +1,39 @@
+[project]
+name = "contextos-relationshipos"
+version = "0.1.0"
+description = "Relationship stewardship as records: promises you made, cadences you meant to keep, and the ones quietly slipping"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6.0,<7"]
+keywords = ["crm", "relationships", "promises", "context", "stewardship", "agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/LemieuxStrategicSolutions/ContextOS-RelationshipOS"
+Repository = "https://github.com/LemieuxStrategicSolutions/ContextOS-RelationshipOS"
+Issues = "https://github.com/LemieuxStrategicSolutions/ContextOS-RelationshipOS/issues"
+
+[project.scripts]
+relationshipos = "contextos_relationshipos.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/contextos-relationshipos" = [
+  "schema/person.schema.json",
+  "templates/person.md",
+]
